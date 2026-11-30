@@ -7,10 +7,10 @@
 :-encoding(utf8).
 :-multifile protobufs:protoc_gen_swipl_version/2.
 protobufs:protoc_gen_swipl_version(descriptor_pb,[0,9,2]).
-descriptor_pb:swi_prolog_version('11.1.0-30-g8cb1cbd06-DIRTY').
+descriptor_pb:swi_prolog_version('11.1.0-52-g966d11b7a-DIRTY').
 descriptor_pb:protoc_version(4,24,4).
 descriptor_pb:prototoc_gen_swipl_args([]).
-descriptor_pb:protoc_run_time('2026-11-29T22:13:06+0000','2026-11-29T14:13:06-0800').
+descriptor_pb:protoc_run_time('2026-11-30T23:20:57+0000','2026-11-30T15:20:57-0800').
 descriptor_pb:file_to_generate(["google/protobuf/descriptor.proto"]).
 
 :- multifile

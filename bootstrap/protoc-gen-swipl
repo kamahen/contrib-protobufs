@@ -18,10 +18,10 @@
 
 :- initialization(main, main).
 
-:- autoload(library(protobufs)).
+:- use_module(library(protobufs)).  % autoload doesn't get protobufs_protoc_debug flag
 :- autoload(library(apply), [maplist/2, maplist/3, foldl/4]).
 :- autoload(library(lists), [nth0/3]).
-:- autoload(library(error), [domain_error/2, type_error/2]).
+:- autoload(library(error), [domain_error/2, type_error/2, representation_error/2]).
 :- autoload(library(filesex), [relative_file_name/3, directory_file_path/3]).
 :- autoload(library(readutil), [read_stream_to_codes/2]).
 :- autoload(library(pprint), [print_term/2]).
@@ -539,8 +539,21 @@ lookup_pieces(Tag, DataDict, LookupDict) :-
     foldl(lookup_piece_pair, LookupPairs, DataDict, RemainderDict),
     (   RemainderDict = _{}
     ->  true
-    ;   throw(error('Unknown'(RemainderDict, Tag, DataDict), _))
+    ;   lookup_pieces_error(RemainderDict, Tag, DataDict)
     ).
+
+:- multifile prolog:message//1.
+prolog:message('protoc-gen-swipl-Unknown'(RemainderDict, Tag, DataDict)) -->
+    ["~q"-['protoc-gen-swipl-Unknown'(tag=Tag, remainder=RemainderDict, dict=DataDict)]].
+
+:- if(current_prolog_flag(protobufs_protoc_debug,true)).
+:- print_message(warning, protobufs_protoc_debug(true)).
+lookup_pieces_error(RemainderDict, Tag, DataDict) :-
+    print_message(warning, 'protoc-gen-swipl-Unknown'(RemainderDict, Tag, DataDict)).
+:- else.
+lookup_pieces_error(RemainderDict, Tag, DataDict) :-
+    representation_error('protoc-gen-swipl-Unknown'(RemainderDict, Tag, DataDict)).
+:- endif.
 
 :- det(lookup_piece_pair/3).
 lookup_piece_pair(Key-(Default-Value), DataDict0, DataDict) =>

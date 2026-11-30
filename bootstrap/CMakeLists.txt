@@ -118,7 +118,7 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
     VERBATIM
   )
 
-  add_custom_command(
+  add_custom_command(  # Only used during initial bootstrap
     COMMENT "wire_to_wiredump ${in_path}"
     COMMAND cmake -E env
                   "${prog_protoc}"
@@ -133,7 +133,7 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
     VERBATIM
   )
 
-  add_custom_command(
+  add_custom_command(  # Only used during initial bootstrap
     COMMENT "wire_to_segment ${in_path}"
     COMMAND cmake -E env
                   "${PROG_SWIPL}"
@@ -148,9 +148,9 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
     VERBATIM
   )
 
-  add_custom_command(
-    OUTPUT "${in_path}.parse"
+  add_custom_command(  # Only used during initial bootstrap
     COMMENT "wiredump_to_parse ${in_path}"
+    OUTPUT "${in_path}.parse"
     COMMAND cmake -E env
                   "${PROG_SWIPL}"
                   -g "parse_wiredump(\'${in_path}.wiredump\')"
@@ -163,9 +163,9 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
     VERBATIM
   )
 
-  add_custom_command(
-    OUTPUT "${in_path}.wirerawdump"
+  add_custom_command(  # Only used during initial bootstrap
     COMMENT "wire_to_wirerawdump ${in_path}"
+    OUTPUT "${in_path}.wirerawdump"
     COMMAND cmake -E env
                   "${PROG_PROTOC}"
                   --decode_raw
@@ -208,9 +208,9 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
             # "${in_path}"
             # "${in_path}.wire"
             # "${in_path}.wiredump"
-            "${in_path}.wirerawdump"
-            "${in_path}.segment"
-            "${in_path}.parse"
+            # "${in_path}.wirerawdump"
+            # "${in_path}.segment"
+            # "${in_path}.parse"
             "${bin_path_pb}"
   )
   if(UPDATE_PROTOBUFS_PB)

@@ -5,7 +5,7 @@ project(swipl-protobufs)
 #       using the macro mentioned in
 #       https://github.com/SWI-Prolog/swipl-devel/pull/1598#issuecomment-7243907656
 
-include(PrologPackage)
+include(../cmake/PrologPackage.cmake)
 
 option(TEST_PROTOBUFS_PROTOC
        "Run tests that require the protobufs compiler (protoc)"
