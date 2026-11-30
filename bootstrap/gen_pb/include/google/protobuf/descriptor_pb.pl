@@ -8,9 +8,9 @@
 :-multifile protobufs:protoc_gen_swipl_version/2.
 protobufs:protoc_gen_swipl_version(descriptor_pb,[0,9,2]).
 descriptor_pb:swi_prolog_version('11.1.0-52-g966d11b7a-DIRTY').
-descriptor_pb:protoc_version(4,24,4).
+descriptor_pb:protoc_version(6,30,2).
 descriptor_pb:prototoc_gen_swipl_args([]).
-descriptor_pb:protoc_run_time('2026-11-30T23:20:57+0000','2026-11-30T15:20:57-0800').
+descriptor_pb:protoc_run_time('2026-11-30T23:34:33+0000','2026-11-30T15:34:33-0800').
 descriptor_pb:file_to_generate(["google/protobuf/descriptor.proto"]).
 
 :- multifile
@@ -31,13 +31,13 @@ descriptor_pb:file_to_generate(["google/protobuf/descriptor.proto"]).
     protobufs:proto_meta_oneof/3.                  % (FqnName, Index, Name)
 
 % Generated proto_meta_... facts:
-  % protoc compiler version: 4.24.4.
+  % protoc compiler version: 6.30.2.
   % file_to_generate: ["google/protobuf/descriptor.proto"]
   % parameter: ""
   % Processing file "google/protobuf/descriptor.proto"
 
 %  package("google.protobuf") name("google/protobuf/descriptor.proto") dependency([])
-protobufs:proto_meta_package('.google.protobuf','google/protobuf/descriptor.proto','.google.protobuf.FileOptions'{cc_enable_arenas:true,cc_generic_services:false,csharp_namespace:"Google.Protobuf.Reflection",deprecated:false,go_package:"google.golang.org/protobuf/types/descriptorpb",java_generate_equals_and_hash:false,java_generic_services:false,java_multiple_files:false,java_outer_classname:"DescriptorProtos",java_package:"com.google.protobuf",java_string_check_utf8:false,objc_class_prefix:"GPB",optimize_for:'SPEED',php_class_prefix:"",php_generic_services:false,php_metadata_namespace:"",php_namespace:"",py_generic_services:false,ruby_package:"",swift_prefix:"",uninterpreted_option:[]}).
+protobufs:proto_meta_package('.google.protobuf','google/protobuf/descriptor.proto','.google.protobuf.FileOptions'{cc_enable_arenas:true,cc_generic_services:false,csharp_namespace:"Google.Protobuf.Reflection",deprecated:false,go_package:"google.golang.org/protobuf/types/descriptorpb",java_generate_equals_and_hash:false,java_generic_services:false,java_multiple_files:false,java_outer_classname:"DescriptorProtos",java_package:"com.google.protobuf",java_string_check_utf8:false,objc_class_prefix:"GPB",optimize_for:'SPEED',php_class_prefix:"",php_metadata_namespace:"",php_namespace:"",py_generic_services:false,ruby_package:"",swift_prefix:"",uninterpreted_option:[]}).
 protobufs:proto_meta_normalize('.google.protobuf.FileDescriptorSet','.google.protobuf.FileDescriptorSet').
 protobufs:proto_meta_normalize('google.protobuf.FileDescriptorSet','.google.protobuf.FileDescriptorSet').
 protobufs:proto_meta_message_type('.google.protobuf.FileDescriptorSet','.google.protobuf','FileDescriptorSet').
@@ -133,13 +133,13 @@ protobufs:proto_meta_field_type('.google.protobuf.FileDescriptorProto.syntax','T
 protobufs:proto_meta_field_type_name('.google.protobuf.FileDescriptorProto.syntax','').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FileDescriptorProto.syntax',0).
 protobufs:proto_meta_field_default_value('.google.protobuf.FileDescriptorProto.syntax',"").
-protobufs:proto_meta_field_name('.google.protobuf.FileDescriptorProto',13,edition,'.google.protobuf.FileDescriptorProto.edition').
+protobufs:proto_meta_field_name('.google.protobuf.FileDescriptorProto',14,edition,'.google.protobuf.FileDescriptorProto.edition').
 protobufs:proto_meta_field_json_name('.google.protobuf.FileDescriptorProto.edition',edition).
 protobufs:proto_meta_field_label('.google.protobuf.FileDescriptorProto.edition','LABEL_OPTIONAL').
-protobufs:proto_meta_field_type('.google.protobuf.FileDescriptorProto.edition','TYPE_STRING').
-protobufs:proto_meta_field_type_name('.google.protobuf.FileDescriptorProto.edition','').
+protobufs:proto_meta_field_type('.google.protobuf.FileDescriptorProto.edition','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FileDescriptorProto.edition','.google.protobuf.Edition').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FileDescriptorProto.edition',0).
-protobufs:proto_meta_field_default_value('.google.protobuf.FileDescriptorProto.edition',"").
+protobufs:proto_meta_field_default_value('.google.protobuf.FileDescriptorProto.edition',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
 protobufs:proto_meta_normalize('.google.protobuf.DescriptorProto','.google.protobuf.DescriptorProto').
 protobufs:proto_meta_normalize('google.protobuf.DescriptorProto','.google.protobuf.DescriptorProto').
 protobufs:proto_meta_message_type('.google.protobuf.DescriptorProto','.google.protobuf','DescriptorProto').
@@ -423,8 +423,8 @@ protobufs:proto_meta_enum_value('.google.protobuf.FieldDescriptorProto.Type','TY
 protobufs:proto_meta_enum_value('.google.protobuf.FieldDescriptorProto.Type','TYPE_SINT64',18).
 protobufs:proto_meta_enum_type('.google.protobuf.FieldDescriptorProto.Label','.google.protobuf.FieldDescriptorProto','Label').
 protobufs:proto_meta_enum_value('.google.protobuf.FieldDescriptorProto.Label','LABEL_OPTIONAL',1).
-protobufs:proto_meta_enum_value('.google.protobuf.FieldDescriptorProto.Label','LABEL_REQUIRED',2).
 protobufs:proto_meta_enum_value('.google.protobuf.FieldDescriptorProto.Label','LABEL_REPEATED',3).
+protobufs:proto_meta_enum_value('.google.protobuf.FieldDescriptorProto.Label','LABEL_REQUIRED',2).
 protobufs:proto_meta_normalize('.google.protobuf.OneofDescriptorProto','.google.protobuf.OneofDescriptorProto').
 protobufs:proto_meta_normalize('google.protobuf.OneofDescriptorProto','.google.protobuf.OneofDescriptorProto').
 protobufs:proto_meta_message_type('.google.protobuf.OneofDescriptorProto','.google.protobuf','OneofDescriptorProto').
@@ -658,13 +658,6 @@ protobufs:proto_meta_field_type('.google.protobuf.FileOptions.py_generic_service
 protobufs:proto_meta_field_type_name('.google.protobuf.FileOptions.py_generic_services','').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FileOptions.py_generic_services',0).
 protobufs:proto_meta_field_default_value('.google.protobuf.FileOptions.py_generic_services',false).
-protobufs:proto_meta_field_name('.google.protobuf.FileOptions',42,php_generic_services,'.google.protobuf.FileOptions.php_generic_services').
-protobufs:proto_meta_field_json_name('.google.protobuf.FileOptions.php_generic_services',phpGenericServices).
-protobufs:proto_meta_field_label('.google.protobuf.FileOptions.php_generic_services','LABEL_OPTIONAL').
-protobufs:proto_meta_field_type('.google.protobuf.FileOptions.php_generic_services','TYPE_BOOL').
-protobufs:proto_meta_field_type_name('.google.protobuf.FileOptions.php_generic_services','').
-protobufs:proto_meta_field_oneof_index('.google.protobuf.FileOptions.php_generic_services',0).
-protobufs:proto_meta_field_default_value('.google.protobuf.FileOptions.php_generic_services',false).
 protobufs:proto_meta_field_name('.google.protobuf.FileOptions',23,deprecated,'.google.protobuf.FileOptions.deprecated').
 protobufs:proto_meta_field_json_name('.google.protobuf.FileOptions.deprecated',deprecated).
 protobufs:proto_meta_field_label('.google.protobuf.FileOptions.deprecated','LABEL_OPTIONAL').
@@ -882,6 +875,12 @@ protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.features','LABEL
 protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.features','TYPE_MESSAGE').
 protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.features','.google.protobuf.FeatureSet').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.features',0).
+protobufs:proto_meta_field_name('.google.protobuf.FieldOptions',22,feature_support,'.google.protobuf.FieldOptions.feature_support').
+protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.feature_support',featureSupport).
+protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.feature_support','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.feature_support','TYPE_MESSAGE').
+protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.feature_support','.google.protobuf.FieldOptions.FeatureSupport').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.feature_support',0).
 protobufs:proto_meta_field_name('.google.protobuf.FieldOptions',999,uninterpreted_option,'.google.protobuf.FieldOptions.uninterpreted_option').
 protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.uninterpreted_option',uninterpretedOption).
 protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.uninterpreted_option','LABEL_REPEATED').
@@ -892,13 +891,13 @@ protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.uninterp
 protobufs:proto_meta_normalize('.google.protobuf.FieldOptions.EditionDefault','.google.protobuf.FieldOptions.EditionDefault').
 protobufs:proto_meta_normalize('google.protobuf.FieldOptions.EditionDefault','.google.protobuf.FieldOptions.EditionDefault').
 protobufs:proto_meta_message_type('.google.protobuf.FieldOptions.EditionDefault','.google.protobuf.FieldOptions','EditionDefault').
-protobufs:proto_meta_field_name('.google.protobuf.FieldOptions.EditionDefault',1,edition,'.google.protobuf.FieldOptions.EditionDefault.edition').
+protobufs:proto_meta_field_name('.google.protobuf.FieldOptions.EditionDefault',3,edition,'.google.protobuf.FieldOptions.EditionDefault.edition').
 protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.EditionDefault.edition',edition).
 protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.EditionDefault.edition','LABEL_OPTIONAL').
-protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.EditionDefault.edition','TYPE_STRING').
-protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.EditionDefault.edition','').
+protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.EditionDefault.edition','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.EditionDefault.edition','.google.protobuf.Edition').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.EditionDefault.edition',0).
-protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.EditionDefault.edition',"").
+protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.EditionDefault.edition',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
 protobufs:proto_meta_field_name('.google.protobuf.FieldOptions.EditionDefault',2,value,'.google.protobuf.FieldOptions.EditionDefault.value').
 protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.EditionDefault.value',value).
 protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.EditionDefault.value','LABEL_OPTIONAL').
@@ -906,6 +905,37 @@ protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.EditionDefault.va
 protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.EditionDefault.value','').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.EditionDefault.value',0).
 protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.EditionDefault.value',"").
+protobufs:proto_meta_normalize('.google.protobuf.FieldOptions.FeatureSupport','.google.protobuf.FieldOptions.FeatureSupport').
+protobufs:proto_meta_normalize('google.protobuf.FieldOptions.FeatureSupport','.google.protobuf.FieldOptions.FeatureSupport').
+protobufs:proto_meta_message_type('.google.protobuf.FieldOptions.FeatureSupport','.google.protobuf.FieldOptions','FeatureSupport').
+protobufs:proto_meta_field_name('.google.protobuf.FieldOptions.FeatureSupport',1,edition_introduced,'.google.protobuf.FieldOptions.FeatureSupport.edition_introduced').
+protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.FeatureSupport.edition_introduced',editionIntroduced).
+protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.FeatureSupport.edition_introduced','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.FeatureSupport.edition_introduced','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.FeatureSupport.edition_introduced','.google.protobuf.Edition').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.FeatureSupport.edition_introduced',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.FeatureSupport.edition_introduced',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
+protobufs:proto_meta_field_name('.google.protobuf.FieldOptions.FeatureSupport',2,edition_deprecated,'.google.protobuf.FieldOptions.FeatureSupport.edition_deprecated').
+protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.FeatureSupport.edition_deprecated',editionDeprecated).
+protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.FeatureSupport.edition_deprecated','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.FeatureSupport.edition_deprecated','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.FeatureSupport.edition_deprecated','.google.protobuf.Edition').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.FeatureSupport.edition_deprecated',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.FeatureSupport.edition_deprecated',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
+protobufs:proto_meta_field_name('.google.protobuf.FieldOptions.FeatureSupport',3,deprecation_warning,'.google.protobuf.FieldOptions.FeatureSupport.deprecation_warning').
+protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.FeatureSupport.deprecation_warning',deprecationWarning).
+protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.FeatureSupport.deprecation_warning','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.FeatureSupport.deprecation_warning','TYPE_STRING').
+protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.FeatureSupport.deprecation_warning','').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.FeatureSupport.deprecation_warning',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.FeatureSupport.deprecation_warning',"").
+protobufs:proto_meta_field_name('.google.protobuf.FieldOptions.FeatureSupport',4,edition_removed,'.google.protobuf.FieldOptions.FeatureSupport.edition_removed').
+protobufs:proto_meta_field_json_name('.google.protobuf.FieldOptions.FeatureSupport.edition_removed',editionRemoved).
+protobufs:proto_meta_field_label('.google.protobuf.FieldOptions.FeatureSupport.edition_removed','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FieldOptions.FeatureSupport.edition_removed','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FieldOptions.FeatureSupport.edition_removed','.google.protobuf.Edition').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FieldOptions.FeatureSupport.edition_removed',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FieldOptions.FeatureSupport.edition_removed',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
 protobufs:proto_meta_enum_type('.google.protobuf.FieldOptions.CType','.google.protobuf.FieldOptions','CType').
 protobufs:proto_meta_enum_value('.google.protobuf.FieldOptions.CType','STRING',0).
 protobufs:proto_meta_enum_value('.google.protobuf.FieldOptions.CType','CORD',1).
@@ -1005,6 +1035,12 @@ protobufs:proto_meta_field_type('.google.protobuf.EnumValueOptions.debug_redact'
 protobufs:proto_meta_field_type_name('.google.protobuf.EnumValueOptions.debug_redact','').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.EnumValueOptions.debug_redact',0).
 protobufs:proto_meta_field_default_value('.google.protobuf.EnumValueOptions.debug_redact',false).
+protobufs:proto_meta_field_name('.google.protobuf.EnumValueOptions',4,feature_support,'.google.protobuf.EnumValueOptions.feature_support').
+protobufs:proto_meta_field_json_name('.google.protobuf.EnumValueOptions.feature_support',featureSupport).
+protobufs:proto_meta_field_label('.google.protobuf.EnumValueOptions.feature_support','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.EnumValueOptions.feature_support','TYPE_MESSAGE').
+protobufs:proto_meta_field_type_name('.google.protobuf.EnumValueOptions.feature_support','.google.protobuf.FieldOptions.FeatureSupport').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.EnumValueOptions.feature_support',0).
 protobufs:proto_meta_field_name('.google.protobuf.EnumValueOptions',999,uninterpreted_option,'.google.protobuf.EnumValueOptions.uninterpreted_option').
 protobufs:proto_meta_field_json_name('.google.protobuf.EnumValueOptions.uninterpreted_option',uninterpretedOption).
 protobufs:proto_meta_field_label('.google.protobuf.EnumValueOptions.uninterpreted_option','LABEL_REPEATED').
@@ -1162,13 +1198,13 @@ protobufs:proto_meta_field_type('.google.protobuf.FeatureSet.repeated_field_enco
 protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSet.repeated_field_encoding','.google.protobuf.FeatureSet.RepeatedFieldEncoding').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSet.repeated_field_encoding',0).
 protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSet.repeated_field_encoding',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.RepeatedFieldEncoding',EnumName,0).
-protobufs:proto_meta_field_name('.google.protobuf.FeatureSet',4,string_field_validation,'.google.protobuf.FeatureSet.string_field_validation').
-protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSet.string_field_validation',stringFieldValidation).
-protobufs:proto_meta_field_label('.google.protobuf.FeatureSet.string_field_validation','LABEL_OPTIONAL').
-protobufs:proto_meta_field_type('.google.protobuf.FeatureSet.string_field_validation','TYPE_ENUM').
-protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSet.string_field_validation','.google.protobuf.FeatureSet.StringFieldValidation').
-protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSet.string_field_validation',0).
-protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSet.string_field_validation',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.StringFieldValidation',EnumName,0).
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSet',4,utf8_validation,'.google.protobuf.FeatureSet.utf8_validation').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSet.utf8_validation',utf8Validation).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSet.utf8_validation','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSet.utf8_validation','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSet.utf8_validation','.google.protobuf.FeatureSet.Utf8Validation').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSet.utf8_validation',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSet.utf8_validation',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.Utf8Validation',EnumName,0).
 protobufs:proto_meta_field_name('.google.protobuf.FeatureSet',5,message_encoding,'.google.protobuf.FeatureSet.message_encoding').
 protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSet.message_encoding',messageEncoding).
 protobufs:proto_meta_field_label('.google.protobuf.FeatureSet.message_encoding','LABEL_OPTIONAL').
@@ -1183,12 +1219,13 @@ protobufs:proto_meta_field_type('.google.protobuf.FeatureSet.json_format','TYPE_
 protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSet.json_format','.google.protobuf.FeatureSet.JsonFormat').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSet.json_format',0).
 protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSet.json_format',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.JsonFormat',EnumName,0).
-protobufs:proto_meta_field_name('.google.protobuf.FeatureSet',999,raw_features,'.google.protobuf.FeatureSet.raw_features').
-protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSet.raw_features',rawFeatures).
-protobufs:proto_meta_field_label('.google.protobuf.FeatureSet.raw_features','LABEL_OPTIONAL').
-protobufs:proto_meta_field_type('.google.protobuf.FeatureSet.raw_features','TYPE_MESSAGE').
-protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSet.raw_features','.google.protobuf.FeatureSet').
-protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSet.raw_features',0).
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSet',7,enforce_naming_style,'.google.protobuf.FeatureSet.enforce_naming_style').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSet.enforce_naming_style',enforceNamingStyle).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSet.enforce_naming_style','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSet.enforce_naming_style','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSet.enforce_naming_style','.google.protobuf.FeatureSet.EnforceNamingStyle').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSet.enforce_naming_style',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSet.enforce_naming_style',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.EnforceNamingStyle',EnumName,0).
 protobufs:proto_meta_enum_type('.google.protobuf.FeatureSet.FieldPresence','.google.protobuf.FeatureSet','FieldPresence').
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.FieldPresence','FIELD_PRESENCE_UNKNOWN',0).
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.FieldPresence','EXPLICIT',1).
@@ -1202,11 +1239,10 @@ protobufs:proto_meta_enum_type('.google.protobuf.FeatureSet.RepeatedFieldEncodin
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.RepeatedFieldEncoding','REPEATED_FIELD_ENCODING_UNKNOWN',0).
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.RepeatedFieldEncoding','PACKED',1).
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.RepeatedFieldEncoding','EXPANDED',2).
-protobufs:proto_meta_enum_type('.google.protobuf.FeatureSet.StringFieldValidation','.google.protobuf.FeatureSet','StringFieldValidation').
-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.StringFieldValidation','STRING_FIELD_VALIDATION_UNKNOWN',0).
-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.StringFieldValidation','MANDATORY',1).
-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.StringFieldValidation','HINT',2).
-protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.StringFieldValidation','NONE',3).
+protobufs:proto_meta_enum_type('.google.protobuf.FeatureSet.Utf8Validation','.google.protobuf.FeatureSet','Utf8Validation').
+protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.Utf8Validation','UTF8_VALIDATION_UNKNOWN',0).
+protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.Utf8Validation','VERIFY',2).
+protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.Utf8Validation','NONE',3).
 protobufs:proto_meta_enum_type('.google.protobuf.FeatureSet.MessageEncoding','.google.protobuf.FeatureSet','MessageEncoding').
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.MessageEncoding','MESSAGE_ENCODING_UNKNOWN',0).
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.MessageEncoding','LENGTH_PREFIXED',1).
@@ -1215,6 +1251,56 @@ protobufs:proto_meta_enum_type('.google.protobuf.FeatureSet.JsonFormat','.google
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.JsonFormat','JSON_FORMAT_UNKNOWN',0).
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.JsonFormat','ALLOW',1).
 protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.JsonFormat','LEGACY_BEST_EFFORT',2).
+protobufs:proto_meta_enum_type('.google.protobuf.FeatureSet.EnforceNamingStyle','.google.protobuf.FeatureSet','EnforceNamingStyle').
+protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.EnforceNamingStyle','ENFORCE_NAMING_STYLE_UNKNOWN',0).
+protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.EnforceNamingStyle','STYLE2024',1).
+protobufs:proto_meta_enum_value('.google.protobuf.FeatureSet.EnforceNamingStyle','STYLE_LEGACY',2).
+protobufs:proto_meta_normalize('.google.protobuf.FeatureSetDefaults','.google.protobuf.FeatureSetDefaults').
+protobufs:proto_meta_normalize('google.protobuf.FeatureSetDefaults','.google.protobuf.FeatureSetDefaults').
+protobufs:proto_meta_message_type('.google.protobuf.FeatureSetDefaults','.google.protobuf','FeatureSetDefaults').
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSetDefaults',1,defaults,'.google.protobuf.FeatureSetDefaults.defaults').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSetDefaults.defaults',defaults).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSetDefaults.defaults','LABEL_REPEATED').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSetDefaults.defaults','TYPE_MESSAGE').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSetDefaults.defaults','.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSetDefaults.defaults',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSetDefaults.defaults',[]).
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSetDefaults',4,minimum_edition,'.google.protobuf.FeatureSetDefaults.minimum_edition').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSetDefaults.minimum_edition',minimumEdition).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSetDefaults.minimum_edition','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSetDefaults.minimum_edition','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSetDefaults.minimum_edition','.google.protobuf.Edition').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSetDefaults.minimum_edition',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSetDefaults.minimum_edition',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSetDefaults',5,maximum_edition,'.google.protobuf.FeatureSetDefaults.maximum_edition').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSetDefaults.maximum_edition',maximumEdition).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSetDefaults.maximum_edition','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSetDefaults.maximum_edition','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSetDefaults.maximum_edition','.google.protobuf.Edition').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSetDefaults.maximum_edition',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSetDefaults.maximum_edition',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
+protobufs:proto_meta_normalize('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault','.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault').
+protobufs:proto_meta_normalize('google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault','.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault').
+protobufs:proto_meta_message_type('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault','.google.protobuf.FeatureSetDefaults','FeatureSetEditionDefault').
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault',3,edition,'.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.edition').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.edition',edition).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.edition','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.edition','TYPE_ENUM').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.edition','.google.protobuf.Edition').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.edition',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.edition',EnumName):-protobufs:proto_meta_enum_value('.google.protobuf.Edition',EnumName,0).
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault',4,overridable_features,'.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.overridable_features').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.overridable_features',overridableFeatures).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.overridable_features','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.overridable_features','TYPE_MESSAGE').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.overridable_features','.google.protobuf.FeatureSet').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.overridable_features',0).
+protobufs:proto_meta_field_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault',5,fixed_features,'.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.fixed_features').
+protobufs:proto_meta_field_json_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.fixed_features',fixedFeatures).
+protobufs:proto_meta_field_label('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.fixed_features','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.fixed_features','TYPE_MESSAGE').
+protobufs:proto_meta_field_type_name('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.fixed_features','.google.protobuf.FeatureSet').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault.fixed_features',0).
 protobufs:proto_meta_normalize('.google.protobuf.SourceCodeInfo','.google.protobuf.SourceCodeInfo').
 protobufs:proto_meta_normalize('google.protobuf.SourceCodeInfo','.google.protobuf.SourceCodeInfo').
 protobufs:proto_meta_message_type('.google.protobuf.SourceCodeInfo','.google.protobuf','SourceCodeInfo').
@@ -1318,6 +1404,19 @@ protobufs:proto_meta_enum_type('.google.protobuf.GeneratedCodeInfo.Annotation.Se
 protobufs:proto_meta_enum_value('.google.protobuf.GeneratedCodeInfo.Annotation.Semantic','NONE',0).
 protobufs:proto_meta_enum_value('.google.protobuf.GeneratedCodeInfo.Annotation.Semantic','SET',1).
 protobufs:proto_meta_enum_value('.google.protobuf.GeneratedCodeInfo.Annotation.Semantic','ALIAS',2).
+protobufs:proto_meta_enum_type('.google.protobuf.Edition','.google.protobuf','Edition').
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_UNKNOWN',0).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_LEGACY',900).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_PROTO2',998).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_PROTO3',999).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_2023',1000).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_2024',1001).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_1_TEST_ONLY',1).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_2_TEST_ONLY',2).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_99997_TEST_ONLY',99997).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_99998_TEST_ONLY',99998).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_99999_TEST_ONLY',99999).
+protobufs:proto_meta_enum_value('.google.protobuf.Edition','EDITION_MAX',2147483647).
 
 % End of generated proto_meta_... facts.
 end_of_file.

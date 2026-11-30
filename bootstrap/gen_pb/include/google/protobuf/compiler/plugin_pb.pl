@@ -8,9 +8,9 @@
 :-multifile protobufs:protoc_gen_swipl_version/2.
 protobufs:protoc_gen_swipl_version(plugin_pb,[0,9,2]).
 plugin_pb:swi_prolog_version('11.1.0-52-g966d11b7a-DIRTY').
-plugin_pb:protoc_version(4,24,4).
+plugin_pb:protoc_version(6,30,2).
 plugin_pb:prototoc_gen_swipl_args([]).
-plugin_pb:protoc_run_time('2026-11-30T23:20:56+0000','2026-11-30T15:20:56-0800').
+plugin_pb:protoc_run_time('2026-11-30T23:34:33+0000','2026-11-30T15:34:33-0800').
 plugin_pb:file_to_generate(["google/protobuf/compiler/plugin.proto"]).
 
 :- multifile
@@ -31,7 +31,7 @@ plugin_pb:file_to_generate(["google/protobuf/compiler/plugin.proto"]).
     protobufs:proto_meta_oneof/3.                  % (FqnName, Index, Name)
 
 % Generated proto_meta_... facts:
-  % protoc compiler version: 4.24.4.
+  % protoc compiler version: 6.30.2.
   % file_to_generate: ["google/protobuf/compiler/plugin.proto"]
   % parameter: ""
   % Skipping file "google/protobuf/descriptor.proto"
@@ -41,7 +41,7 @@ plugin_pb:file_to_generate(["google/protobuf/compiler/plugin.proto"]).
 % expand_file_dependency(file="google/protobuf/compiler/plugin.proto",dependency="google/protobuf/descriptor.proto")
 % abs:expand_file_dependency(file='/home/peter/src/swipl-devel/build.gcc/packages/protobufs/bootstrap/google/protobuf/compiler/plugin.proto',dependency='/home/peter/src/swipl-devel/build.gcc/packages/protobufs/bootstrap/google/protobuf/descriptor.proto')-rel='../descriptor.proto'
 :- ensure_loaded(protobufs('google/protobuf/compiler/../descriptor_pb')).  % 'google/protobuf/compiler' '../descriptor_pb'
-protobufs:proto_meta_package('.google.protobuf.compiler','google/protobuf/compiler/plugin.proto','.google.protobuf.FileOptions'{cc_enable_arenas:true,cc_generic_services:false,csharp_namespace:"Google.Protobuf.Compiler",deprecated:false,go_package:"google.golang.org/protobuf/types/pluginpb",java_generate_equals_and_hash:false,java_generic_services:false,java_multiple_files:false,java_outer_classname:"PluginProtos",java_package:"com.google.protobuf.compiler",java_string_check_utf8:false,objc_class_prefix:"",optimize_for:"SPEED",php_class_prefix:"",php_generic_services:false,php_metadata_namespace:"",php_namespace:"",py_generic_services:false,ruby_package:"",swift_prefix:"",uninterpreted_option:[]}).
+protobufs:proto_meta_package('.google.protobuf.compiler','google/protobuf/compiler/plugin.proto','.google.protobuf.FileOptions'{cc_enable_arenas:true,cc_generic_services:false,csharp_namespace:"Google.Protobuf.Compiler",deprecated:false,go_package:"google.golang.org/protobuf/types/pluginpb",java_generate_equals_and_hash:false,java_generic_services:false,java_multiple_files:false,java_outer_classname:"PluginProtos",java_package:"com.google.protobuf.compiler",java_string_check_utf8:false,objc_class_prefix:"",optimize_for:"SPEED",php_class_prefix:"",php_metadata_namespace:"",php_namespace:"",py_generic_services:false,ruby_package:"",swift_prefix:"",uninterpreted_option:[]}).
 protobufs:proto_meta_normalize('.google.protobuf.compiler.Version','.google.protobuf.compiler.Version').
 protobufs:proto_meta_normalize('google.protobuf.compiler.Version','.google.protobuf.compiler.Version').
 protobufs:proto_meta_message_type('.google.protobuf.compiler.Version','.google.protobuf.compiler','Version').
@@ -127,6 +127,20 @@ protobufs:proto_meta_field_type('.google.protobuf.compiler.CodeGeneratorResponse
 protobufs:proto_meta_field_type_name('.google.protobuf.compiler.CodeGeneratorResponse.supported_features','').
 protobufs:proto_meta_field_oneof_index('.google.protobuf.compiler.CodeGeneratorResponse.supported_features',0).
 protobufs:proto_meta_field_default_value('.google.protobuf.compiler.CodeGeneratorResponse.supported_features',0).
+protobufs:proto_meta_field_name('.google.protobuf.compiler.CodeGeneratorResponse',3,minimum_edition,'.google.protobuf.compiler.CodeGeneratorResponse.minimum_edition').
+protobufs:proto_meta_field_json_name('.google.protobuf.compiler.CodeGeneratorResponse.minimum_edition',minimumEdition).
+protobufs:proto_meta_field_label('.google.protobuf.compiler.CodeGeneratorResponse.minimum_edition','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.compiler.CodeGeneratorResponse.minimum_edition','TYPE_INT32').
+protobufs:proto_meta_field_type_name('.google.protobuf.compiler.CodeGeneratorResponse.minimum_edition','').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.compiler.CodeGeneratorResponse.minimum_edition',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.compiler.CodeGeneratorResponse.minimum_edition',0).
+protobufs:proto_meta_field_name('.google.protobuf.compiler.CodeGeneratorResponse',4,maximum_edition,'.google.protobuf.compiler.CodeGeneratorResponse.maximum_edition').
+protobufs:proto_meta_field_json_name('.google.protobuf.compiler.CodeGeneratorResponse.maximum_edition',maximumEdition).
+protobufs:proto_meta_field_label('.google.protobuf.compiler.CodeGeneratorResponse.maximum_edition','LABEL_OPTIONAL').
+protobufs:proto_meta_field_type('.google.protobuf.compiler.CodeGeneratorResponse.maximum_edition','TYPE_INT32').
+protobufs:proto_meta_field_type_name('.google.protobuf.compiler.CodeGeneratorResponse.maximum_edition','').
+protobufs:proto_meta_field_oneof_index('.google.protobuf.compiler.CodeGeneratorResponse.maximum_edition',0).
+protobufs:proto_meta_field_default_value('.google.protobuf.compiler.CodeGeneratorResponse.maximum_edition',0).
 protobufs:proto_meta_field_name('.google.protobuf.compiler.CodeGeneratorResponse',15,file,'.google.protobuf.compiler.CodeGeneratorResponse.file').
 protobufs:proto_meta_field_json_name('.google.protobuf.compiler.CodeGeneratorResponse.file',file).
 protobufs:proto_meta_field_label('.google.protobuf.compiler.CodeGeneratorResponse.file','LABEL_REPEATED').

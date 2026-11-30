@@ -18,7 +18,7 @@ option(TEST_PROTOBUFS_PROTOC
 
 # download protoc from
 # https://github.com/protocolbuffers/protobuf/releases?q=v24.4
-set(PROTOC_VERSION "24.4")
+set(PROTOC_VERSION "30.2")
 
 if((BUILD_TESTING AND TEST_PROTOBUFS_PROTOC) OR
    BUILD_PROTOBUFS_PROTOC OR

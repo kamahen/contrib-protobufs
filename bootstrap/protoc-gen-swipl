@@ -401,7 +401,8 @@ expand_FieldDescriptorProto(Fqn, Field) :-
                     oneof_index:     0                -Field_oneof_index,
                     json_name:       ''               -Field_json_name,
                     options:         '.google.protobuf.FieldOptions'{} -Field_options,
-                    proto3_optional: false            -_ % TODO: unused?
+                    proto3_optional: false            -_, % TODO: unused?
+                    feature_support: _                -_
                    }),
     add_to_fqn(Fqn, Field_name, FqnName),
     output_fact(proto_meta_field_name(Fqn, Field_number, Field_name, FqnName)),
@@ -474,12 +475,13 @@ expand_FieldOptions(FqnName, Options) :-
                     lazy:                 false -_,
                     deprecated:           false -_, % TODO: output warning if a deprecated field is used
                     weak:                 false -_,
-                    uninterpreted_option: []     -_,
-                    unverified_lazy:      []     -_,
+                    uninterpreted_option: []    -_,
+                    unverified_lazy:      []    -_,
                     debug_redact:         false -_,
                     edition_defaults:     []    -_,
                     retention:            ''    -_,
-                    targets:              []    -_
+                    targets:              []    -_,
+                    feature_support:      '.google.protobuf.FieldOptions.FeatureSupport'{}-_ 
                    }),
     (   Option_packed = true
     ->  output_fact(proto_meta_field_option_packed(FqnName))

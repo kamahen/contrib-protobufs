@@ -18,8 +18,8 @@ https://github.com/protocolbuffers/protobuf dated 12 Oct 2021
 (commit `39013ab238a152b1794080b369f8c6648ab8104b`)
 and `protoc` version 3.6.1.
 
-The bootstrap has been updated to `protoc` version 24.4, dated
-Oct 4, 2023: https://github.com/protocolbuffers/protobuf/releases?q=v24.4
+The bootstrap has been updated to `protoc` version 30.2, dated
+Mar 26, 2025: https://github.com/protocolbuffers/protobuf/releases?q=v30.2
 
 
 ## Installing protobuf (on Ubuntu)
@@ -61,6 +61,62 @@ C++ and Python.
 * `-DUPDATE_PROTOBUFS_PB` (default `OFF`) - Copy the
 files created by `BUILD_PROTOBUFS_PROTOC` into the
 source tree.
+
+### Example of upgrading to new version of `protoc`
+
+In going from `protoc` 24.4 to 30.2, the following error
+messages were output and the compilation failedd:
+```
+ERROR: [Thread main] /home/peter/src/swipl-devel/packages/protobufs/bootstrap/protoc-gen-swipl:19: user:main Cannot represent due to `field_and_type(.google.protobuf.FieldOptions.EditionDefault,3)'
+ERROR: [Thread main] /home/peter/src/swipl-devel/packages/protobufs/bootstrap/protoc-gen-swipl:19: user:main Cannot represent due to `field_and_type(.google.protobuf.FieldOptions.EditionDefault,3)'
+```
+
+After changing the `protobufs_protoc_debug` flag in `protobufs.pl` and running `cmake` with `-DUPDATE_PROTOBUFS_PB=OFF`
+the messages became (pretty-printed):
+```
+ERROR: [Thread main] /home/peter/src/swipl-devel/packages/protobufs/bootstrap/protoc-gen-swipl:19: user:main Unknown error term:
+  'Unknown'(
+    #{'<FieldName>':unknown('<Type>'(22),22)},
+    '.google.protobuf.FieldOptions',
+    '.google.protobuf.FieldOptions'{
+	'<FieldName>': unknown('<Type>'(22),22),
+        ctype: "STRING",
+        debug_redact: false,
+        deprecated: false,
+        edition_defaults: [ '.google.protobuf.FieldOptions.EditionDefault'{
+                                '<FieldName>': unknown('<Type>'(3),3),
+                                edition: "",
+                                value: "EXPLICIT"
+                              },
+                            '.google.protobuf.FieldOptions.EditionDefault'{
+                                '<FieldName>': unknown('<Type>'(3),3),
+                                edition: "",
+                                value: "IMPLICIT"
+                              },
+                            '.google.protobuf.FieldOptions.EditionDefault'{
+                                '<FieldName>': unknown('<Type>'(3),3),
+                                edition: "",
+                                value: "EXPLICIT"
+                              }
+                          ],
+        jstype: "JS_NORMAL",
+        lazy: false,
+        packed: false,
+        retention: 'RETENTION_RUNTIME',
+        targets: ['TARGET_TYPE_FIELD','TARGET_TYPE_FILE'],
+        uninterpreted_option: [],
+        unverified_lazy: false,
+        weak: false
+      })
+```
+This means that there are two unknown types. By looking in `descriptor.proto`,
+we can see that these are
+* in `FieldOptions`: `optional FeatureSupport feature_support = 22`
+* in `FieldOptions.EditionDefault`: `optional Edition edition = 3`
+There are two unknown types here, so to fix it,
+`expand_FieldOptions/2` was modified by adding:
+```
+```
 
 ## Overview of the original bootstrap process
 
