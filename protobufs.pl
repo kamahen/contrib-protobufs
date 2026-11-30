@@ -87,10 +87,10 @@
 
 % For debugging a new version of protoc_gen_swipl (see bootstrap/README.md)
 
-:- set_prolog_flag(protobufs_protoc_debug, true).
+:- set_prolog_flag(protobufs_protoc_debug, false).
 
 :- multifile prolog:message//1.
-:- if(current_prolog_flag(protobufs_protoc_debug,false)).
+:- if(current_prolog_flag(protobufs_protoc_debug,true)).
 prolog:message(protobufs_protoc_debug(Flag)) -->
     ["protobufs_protoc_debug=~s"-[Flag]].
 :- else.
@@ -1345,8 +1345,16 @@ proto_meta_enum_value_when(ContextType, EnumValue, IntValue) :-
 proto_meta_enum_value_(ContextType, EnumValue, IntValue) :-
     (   proto_meta_enum_value(ContextType, EnumValue, IntValue)
     ->  true
-    ;   representation_error(enum(ContextType, EnumValue-IntValue))
+    ;   proto_meta_enum_error(ContextType, EnumValue, IntValue)
     ).
+
+:- if(current_prolog_flag(protobufs_protoc_debug,true)).
+proto_meta_enumerror(_ContextType, _EnumValue, IntValue) :-
+    IntValue = 0.
+:- else.
+proto_meta_enum_error(ContextType, EnumValue, IntValue) :-
+    representation_error(enum(ContextType, EnumValue-IntValue)).
+:- endif.
 
 :- det(segment_to_term/4).
 %! segment_to_term(+ContextType:atom, +Depth, +Segment, -FieldAndValue) is det.
@@ -1533,6 +1541,16 @@ convert_segment('TYPE_SINT64', _ContextType, Tag, Segment0, Value) =>
     Segment = varint(Tag,Value0),
     int64_zigzag_when(Value, Value0),
     segment_convert(Segment0, Segment), !.
+convert_segment(Type, _ContextType, Tag, _Segment0, Value) =>
+    convert_segment_error(Type, Tag, Value).
+
+:- if(current_prolog_flag(protobufs_protoc_debug,true)).
+convert_segment_error(Type, Tag, Value) :-
+    Value = unknown(Type, Tag).
+:- else.
+convert_segment_error(Type, Tag, _Value) :-
+    representation_error(unknown(Type, Tag)).
+:- endif.
 
 convert_enum(ContextType, Enum, Uint) :-
     uint64_int64_when(Uint, Int),
@@ -1686,7 +1704,7 @@ field_segment(MessageType, FieldName-Value, Segment) :-
         proto_meta_field_type_name(FieldFqn, FieldTypeName),
         proto_meta_field_label(FieldFqn, Label)
     ->  true  % Remove choicepoint, if JITI didn't do the right thing.
-    ;   representation_error(field_name(MessageType, FieldName-Value))
+    ;   field_segment_error(MessageType, FieldName, Value)
     ),
     (   proto_meta_field_option_packed(FieldFqn)
     ->  Packed = packed
@@ -1694,6 +1712,14 @@ field_segment(MessageType, FieldName-Value, Segment) :-
     ),
     field_segment_scalar_or_repeated(Label, Packed, FieldType, Tag, FieldTypeName, Value, Segment),
     !. % TODO: remove
+
+:- if(current_prolog_flag(protobufs_protoc_debug,true)).
+field_segment_error(MessageType, FieldName, Value) :-
+    Value = unknown(MessageType, FieldName).
+:- else.
+field_segment_error(MessageType, FieldName, Value) :-
+    representation_error(field_name(MessageType, FieldName-Value)).
+:- endif.
 
 :- det(field_segment_scalar_or_repeated/7).
 %! field_segment_scalar_or_repeated(+Label, +Packed, +FieldType, +Tag, +FieldTypeName, ?Value, Segment) is det.
