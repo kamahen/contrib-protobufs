@@ -116,7 +116,6 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
                   "--swipl_out=:${gen_pb_binary_dir}/include"
                   "--plugin=protoc-gen-swipl=${prog_protoc_gen_swipl}"
                   "${in_path}"
-
     # The "package" statement in the .proto file specifies where the
     # file is generated ... check that it's where expected
     # TODO: is there a better way of verifying?
@@ -128,7 +127,23 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
             ${PROG_PROTOC_GEN_SWIPL}
             ${in_path}
             ${prog_protoc}
-    VERBATIM)
+    VERBATIM
+  )
+
+  add_test(NAME "protobufs:protobufs_bootstrap_${in_proto_flat}"
+    # The custom_target creates ${in_path.wire} ...
+    # BUILD_DEPENDS "${in_path}.wire" would ensure it's there but ...
+    # requires cmake 4.4
+    COMMAND $<TARGET_FILE:swipl>
+           -p foreign=
+           -f none
+           --no-packs
+           --on-error=status
+           -s "${CMAKE_CURRENT_SOURCE_DIR}/test_protobufs_bootstrap.pl"
+           -g "test_protobufs_bootstrap:test_protobufs_bootstrap('${in_path}.wire')"
+           -g "test_protobufs_bootstrap"
+           -t halt
+  )
 
   add_custom_command(  # Obsolete unless an initial bootstrap is needed
     COMMENT "wire_to_wiredump ${in_path}"
@@ -187,7 +202,22 @@ foreach(in_proto_stem "descriptor" "compiler/plugin")
     VERBATIM
   )
 
-if(UPDATE_PROTOBUFS_PB)
+  add_custom_target(
+    "protobufs_bootstrap_pb_${in_proto_flat}" ALL
+    COMMENT "protobufs bootstrap - make {$in_proto_stem}_pb.pl"
+    DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/config_$<CONFIG>.txt"
+            "${CMAKE_CURRENT_BINARY_DIR}/protoc-gen-swipl.wrap" # TODO: not needed?
+            "${in_path}"
+            "${in_path}.wire"
+            "${bin_path_pb}"
+            # --- the following are for initial bootstrap only:
+            # "${in_path}.wiredump"
+            # "${in_path}.wirerawdump"
+            # "${in_path}.segment"
+            # "${in_path}.parse"
+  )
+
+  if(UPDATE_PROTOBUFS_PB)
     set(src_path_pb "${CMAKE_CURRENT_SOURCE_DIR}/gen_pb/include/google/protobuf/${in_proto_stem}_pb.pl")
 
     add_custom_target(

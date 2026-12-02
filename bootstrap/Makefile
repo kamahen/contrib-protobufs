@@ -48,15 +48,13 @@ include common.mk
 # see how far a failed computation progressed (e.g., from protoc-gen-swipl)
 .DELETE_ON_ERROR: # Any non-zero return code deletes the target file(s)
 
-# TODO: reinstate test_segment_messages
-.PHONY: FORCE clean docs test # test_segment_messages
+.PHONY: FORCE clean docs test test_segment_messages
 
 # See bootstrap.sh for the default goals.
 .DEFAULT_GOAL=
 
 # TODO: remove test goal? Better to use ctest
-# TODO: reinsstate test_segment_messages
-test: FORCE # test_segment_messages $(PROTOC_GEN_PROLOG_PB)/include/google/protobuf/descriptor.proto.segment FORCE
+test: test_segment_messages $(PROTOC_GEN_PROLOG_PB)/include/google/protobuf/descriptor.proto.segment FORCE
 
 check_vars:
 	@echo "BUILD_BIN_DIR=           $(BUILD_BIN_DIR)"

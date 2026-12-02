@@ -174,7 +174,7 @@ installed at
 @see https://developers.google.com/protocol-buffers
 @see https://developers.google.com/protocol-buffers/docs/encoding
 @author Jeffrey Rosenwald (JeffRose@acm.org)
-@author Peter Ludemann (peter.ludemann@gmail.org)
+@author Peter Ludemann (peter.ludemann@gmail.com)
 @compat SWI-Prolog
 */
 

@@ -155,12 +155,17 @@ swipl_examples(
                 SUBDIR bootstrap
                )
 
+# For testing segments and bootstrap:
+
+set(gen_pb_binary_dir "${CMAKE_CURRENT_BINARY_DIR}/bootstrap/gen_pb")
+
 # TODO: move tests to appropriate sub-directories
 test_libs(protobufs
           TEST_FILES
               golden_message.2.3.0 golden_message.2.5.0
               eventually_implies.pl
-              test_bootstrap.sh test_interop.sh test_demo.sh
+              test_interop.sh
+              test_demo.sh
               some_message.proto
               some_message.py
               test_protobufs.pl
