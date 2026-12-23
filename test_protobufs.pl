@@ -441,6 +441,13 @@ golden_message_codes(Wirestream) :-
 % original test that was written before the tests were converted to
 % use plunit.
 
+% TODO: Google's source has multiple golden messages -- add tests for them.
+%       See v3.6.1
+%       https://github.com/protocolbuffers/protobuf/tree/main/src/google/protobuf/testdata/golden_*
+%       Note that the latest version (v37.1, v38.0-rc1) puts some "golden"
+%       files elsewhere, e.g.
+%       https://github.com/protocolbuffers/protobuf/tree/main/editions/golden
+
 test(original) :-
     % These are the executable parts from the original test. It is
     % preserved here, in case there was a mistake in defining the
@@ -1173,13 +1180,13 @@ fd_number(Number, Codes) :-
         Number = Term.number
     ).
 
-test(uint64_negative, error(type_error(nonneg, -5))) :-
+test(uint64_negative, error(domain_error(nonneg, -5))) :-
     uo_serialize(-5, _).
 test(uint64_max, Codes == [32,255,255,255,255,255,255,255,255,255,1]) :-
     uo_serialize(0xffffffffffffffff, Codes).
 test(uint64_overflow, error(representation_error(uint64_t(_)))) :-
     uo_serialize(0x10000000000000000, _).
-test(template_negative, error(type_error(nonneg, -3))) :-
+test(template_negative, error(domain_error(nonneg, -3))) :-
     protobuf_message(protobuf([unsigned(1,-3)]), _).
 test(int32_negative, Codes == [24,255,255,255,255,255,255,255,255,255,1]) :-
     fd_number(-1, Codes).
@@ -1298,7 +1305,7 @@ test(error_10th_byte_upper_bits_set, fail) :-
 test(non_canonical_overlong_zero, N == 0) :-
     % Standard Protobuf accepts overlong encodings unless strict mode is enforced
     varint(N, [0x80, 0x00]).
-test(error_encode_negative, error(type_error(nonneg, -1))) :-
+test(error_encode_negative, error(domain_error(nonneg, -1))) :-
     varint(-1, _).
 test(error_encode_too_large, error(representation_error(uint64_t(N)))) :-
     N is 1<<64,
