@@ -2,11 +2,19 @@ syntax = "proto3";
 
 package demo.v2;
 
+option go_package = "example.com/proto_unknown_test/gen/v2;itemv2";
 option java_package = "demo.v2";
 option java_outer_classname = "ItemProto";
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_ACTIVE = 1;
+  STATUS_ARCHIVED = 2;
+}
 
 message Item {
   string id = 1;
   int32 quantity = 2;
   string note = 3;
+  Status status = 4;
 }

@@ -14,4 +14,13 @@ will be additional tests for things such as unknown enum value)
 
 > Do the same for C++, Java, Go.
 
+...
+
+> Extend the code for unknown enum, unknown field type (e.g., not
+TYPE_FLOAT, TYPE_INT64, etc.), invalid UTF8, unknown top-level message
+name, unknown field name.  If the code won't compile (C++, Java, Go),
+comment out the code; if throws an error (Python), catch the error and
+output an appropriate message.
+
+
 The Go sources haven't yet been tried.

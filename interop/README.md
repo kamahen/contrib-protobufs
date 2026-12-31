@@ -39,13 +39,15 @@ sudo apt install protobuf-compiler
 Any version 3.6.1 or later should work, although it's best to get the
 latest one (3.18.1, as of 2021-10-12).
 
-If you install protoc other than in `/usr/bin` (which is where the Debian/Ubuntu
+If you install `protoc` other than in `/usr/bin` (which is where the Debian/Ubuntu
 package puts it), you might need to modify the tests that have C++ code (currently
 rules `test_read` and `test_write`, plus `foo` in `../demo/Makefile`).
 There are comments in the Makefiles.
 
-To trun these tests under the top-level SWI-Prolog `ctest` (assuming your
-sources are in `$HOME/src` and you install a local version to
+## Run command for debugging
+
+Below is a script to run these tests under the top-level SWI-Prolog using
+`ctest` (assuming your sources are in `$HOME/src` and you install a local version to
 `$HOME/.local`). Note `-DTEST_PROTOBUFS_PROTOC=ON`, which adds
 the tests in this directory (and also the tests in `../demo` and `../bootstrap`).
 ```
@@ -93,8 +95,8 @@ $SRC/protobuf/src/google/protobuf/unittest_import.proto
 $SRC/protobuf/src/google/protobuf/unittest_import_public.proto
 ```
 
-So, a copy of these files hav been made here.
-They related to the "golden_message" test in `../test_protobufs.pl`.
+So, a copy of these files has been made here.
+They are related to the "golden_message" test in `../test_protobufs.pl`.
 
 ## addressbook.proto, addressbook2.proto
 

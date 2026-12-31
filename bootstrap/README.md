@@ -44,6 +44,9 @@ the streamlined bootstrap to update `protoc-gen-swipl`.
 
 ## The streamlined bootstrap
 
+The protobuf_parse_from_codes/3 predicate treats unknown fields
+as ... TODO
+
 `../protobufs.pl` contains a flag `protobufs_protoc_debug` that
 normally is off. If you turn it on, some error-checking is turned into
 warnings, which allows `protoc-gen-swipl` to handle new fields

@@ -24,7 +24,7 @@ endforeach()
 execute_process(
     COMMAND "${SWIPL}" -f none --no-packs --on-error=status --on-warning=status
 	    -g "use_module(library(protobufs))"
-	    -g "ensure_loaded('${OUT}/addressbook_pb.pl')"
+	    -g "ensure_loaded('${OUT}/addressbook_pb')"
 	    -g "protobuf_serialize_to_codes(#{people:[#{id:1234,name:\"John Doe\"}]},'tutorial.AddressBook',Codes),protobuf_parse_from_codes(Codes,'tutorial.AddressBook',Term),get_dict(people,Term,[P]),get_dict(id,P,1234)"
 	    -t halt
     COMMAND_ERROR_IS_FATAL ANY)

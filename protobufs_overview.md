@@ -52,19 +52,15 @@ specify it (e.g., =|protoc -I. swipl_out=. foo.proto|=).
 For example, when bootstrapping the "swipl" plugin, these are
 used:
 ~~~{.sh}
-protoc -I/usr/include --swipl_out=gen_pb google/include/descriptor.proto google/include/compiler/plugin.proto
+protoc -I/usr/include --swipl_out=/path/to/gen google/include/descriptor.proto google/include/compiler/plugin.proto
 ~~~
 which creates this file (`protoc` does *not* compile the included files; you must
 specify them):
 ~~~
-gen_pb/google/protobuf/compiler/plugin_pb.pl
+/path/to/gen/google/protobuf/compiler/plugin_pb.pl
 ~~~
 
 The =|plugin_pb|= is used by:
-~~~{.pl}
-:- ensure_loaded(gen_pb/google/protobuf/compiler/plugin_pb)
-~~~
-Alternatively, because `plugin_pb` is part of the SWI-Prolog library:
 ```{.pl}
 :- ensure_loaded(library(protobufs/include/google/protobuf/compiler/plugin_pb)).
 ```

@@ -226,7 +226,7 @@ if(UPDATE_PROTOBUFS_PB)
   set(check_goals)
   set(copy_commands)
   foreach(stem ${src_pb_stems})
-    list(APPEND check_goals -g "ensure_loaded('${gen_pb_dir}/${stem}_pb.pl')")
+    list(APPEND check_goals -g "ensure_loaded('${gen_pb_dir}/${stem}_pb')")
     list(APPEND copy_commands
 	 COMMAND ${CMAKE_COMMAND} -E copy
 		 "${gen_pb_dir}/${stem}_pb.pl" "${src_pb_dir}/${stem}_pb.pl")

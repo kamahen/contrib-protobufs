@@ -37,6 +37,7 @@
           [ protobuf_message/2,   % ?Template ?Codes
             protobuf_message/3,   % ?Template ?Codes ?Rest
             protobuf_parse_from_codes/3, % +WireCodes, +MessageType, -Term
+            protobuf_serialize_to_codes/2,  % +Term, -WireCodes
             protobuf_serialize_to_codes/3,  % +Term, +MessageType, -WireCodes
             protobuf_field_is_map/2, % +MessageType, +FieldName
             protobuf_map_pairs/3, % ?ProtobufTermList, ?DictTag, ?Pairs
@@ -84,23 +85,6 @@
 
 :- create_prolog_flag(protobuf_max_depth, 100, [keep(true), type(integer)]).
 
-% For debugging a new version of protoc_gen_swipl (see
-% bootstrap/README.md).  This is normally false, unless a new version
-% of the protocol compiler (protoc) has added some fields; the flag
-% causes these errors to be ignored (with a warning message output -
-% see prolog:message/1 in protoc-gen-swipl) so that necessary pieces
-% can be added to protoc_gen_swipl. The flag should not be set here,
-% but in protoc-gen-swipl while it is being debugged.
-:- create_prolog_flag(protobufs_protoc_debug, false, [keep(true), type(boolean)]).
-
-:- multifile prolog:message//1.
-:- if(current_prolog_flag(protobufs_protoc_debug,true)).
-prolog:message(protobufs_protoc_debug(Flag)) -->
-    ["protobufs_protoc_debug=~s"-[Flag]].
-:- else.
-prolog:message(protobufs_protoc_debug(_)) --> [].
-:- endif.
-
 /** <module> Google's Protocol Buffers ("protobufs")
 
 Protocol  buffers  are  Google's    language-neutral,  platform-neutral,
@@ -131,7 +115,8 @@ The protobuf_parse_from_codes/3 and protobuf_serialize_to_codes/3
 interface translates between a "wire stream" and a Prolog term. This
 interface takes advantage of SWI-Prolog's
 [dict](</pldoc/man?section=bidicts>).
-The =protoc= plugin (=protoc-gen-swipl=) generates a
+
+The =|protoc|= plugin (=|protoc-gen-swipl|=) generates a
 Prolog file of meta-information that captures the =|.proto|= file's
 definition in the =protobufs= module, with the following facts:
    * =|proto_meta_normalize(Unnormalized, Normalized)|=
@@ -232,52 +217,52 @@ installed at
 % @param WireCodes Wire format of the message from e.g., read_stream_to_codes/2.
 %          (The stream should have options `encoding(octet)` and `type(binary)`,
 %          either as options to read_file_to_codes/3 or by calling set_stream/2
-%          on the stream to read_stream_to_codes/2.)
+%          on the stream passed to read_stream_to_codes/2.)
 % @param MessageType Fully qualified message name (from the =|.proto|= file's =package= and =message=).
 %        For example, if the =package= is =google.protobuf= and the
 %        message is =FileDescriptorSet=, then you would use
 %        =|'.google.protobuf.FileDescriptorSet'|= or =|'google.protobuf.FileDescriptorSet'|=.
-%        If there's no package name, use e.g.: =|'MyMessage|= or =|'.MyMessage'|=.
+%        If there's no package name, use e.g.: =|'MyMessage'|= or =|'.MyMessage'|=.
 %        You can see the packages by looking at
 %        =|protobufs:proto_meta_package(Pkg,File,_)|=
 %        and the message names and fields by
 %        =|protobufs:proto_meta_field_name('.google.protobuf.FileDescriptorSet',
 %        FieldNumber, FieldName, FqnName)|= (the initial '.' is not optional for these facts,
 %        only for the top-level name given to protobuf_serialize_to_codes/3).
-% @param Term The generated term, as nested [dict](</pldoc/man?section=bidicts>)s.
+% @param Term The generated term, as nested [dict](</pldoc/man?section=bidicts>)s, with
+%        the dict tags being the fully qualified field names.
 % @see  [library(protobufs): Google's Protocol Buffers](#protobufs-serialize-to-codes)
-% @error representation_error(parse_protobufs_version(...) you need to
-%        recompile the =Module= with a newer version of =|protoc|=.
+% @error representation_error(parse_protobufs_version(...)) you need to
+%        recompile the =Module= with a newer version of =protoc=.
+% @error existence_error(matching_rule,...)
+%        if =MessageType= isn't known or can't be normalized.
 % @error resource_error(protobuf_max_depth(Max)) if messages are nested
 %        too deeply.
 % @error syntax_error(illegal_utf8_sequence) if a string field is not
 %        valid UTF-8.
-protobuf_parse_from_codes(WireCodes, MessageType0, Term) :-
-    must_be(ground, MessageType0),
-    (   proto_meta_normalize(MessageType0, MessageType)
-    ->  true
-    ;   protobuf_parse_from_codes_error(MessageType0, MessageType)
-    ),
+protobuf_parse_from_codes(WireCodes, MessageType, Term) :-
+    proto_meta_normalize_(MessageType, MessageType2),
+    protobuf_parse_from_codes_(WireCodes, MessageType2, Term).
+
+proto_meta_normalize_('', MessageType2) => MessageType2 = ''.
+proto_meta_normalize_("", MessageType2) => MessageType2 = ''.
+proto_meta_normalize_(MessageType, MessageType2), nonvar(MessageType),
+    proto_meta_normalize(MessageType, MessageType2) => true.
+
+protobuf_parse_from_codes_(WireCodes, MessageType, Term) :-
     verify_protoc_gen_version(MessageType),
     max_depth(MaxDepth),
     protobuf_segment_message(Segments, WireCodes, first(MaxDepth)),
     % protobuf_segment_message/2 can leave choicepoints, backtracking
     % through all the possibilities would have combinatoric explosion;
-    % instead use segment_to_term/3 call protobuf_segment_convert/2 to
-    % change segments that were guessed incorrectly.
+    % instead use segment_to_term/3 and call protobuf_segment_convert/2
+    % to change segments that were guessed incorrectly. See also the
+    % comments with protobuf_segment_message/2,
     !,
     maplist(segment_to_term(MessageType, MaxDepth), Segments, MsgFields),
     !, % TODO: remove
     combine_fields(MsgFields, MessageType{}, Term),
     !. % TODO: remove? - but proto_meta might have left choicepoints if loaded twice
-
-:- if(current_prolog_flag(protobufs_protoc_debug,true)).
-protobuf_parse_from_codes_error(MessageType0, MessageType) :-
-    MessageType = MessageType0.
-:- else.
-protobuf_parse_from_codes_error(MessageType0, _MessageType) :-
-    representation_error(protobuf_package_normalize(MessageType0)).
-:- endif.
 
 % Note: protoc_gen_swipl_version/2 is mis-named ... it actually checks
 %       whether the version of protoc-gen-swipl matches what's
@@ -292,6 +277,12 @@ verify_protoc_gen_version(MessageType) :-
     ->  true
     ;   representation_error(parse_protobufs_version(MessageType, 'missing protoc_gen_swipl_version'))
     ).
+
+%! protobuf_serialize_to_codes(+Term:dict, -WireCodes:list(int)) is det.
+% Call protobuf_serialize_to_codes/3 using the tag from =Term=.
+protobuf_serialize_to_codes(Term, WireCodes) :-
+    is_dict(Term, MessageType),
+    protobuf_serialize_to_codes(Term, MessageType, WireCodes).
 
 %! protobuf_serialize_to_codes(+Term:dict, -MessageType:atom, -WireCodes:list(int)) is det.
 % Process a Prolog term into bytes (list of int) that is the serialized form of a
@@ -313,7 +304,7 @@ verify_protoc_gen_version(MessageType) :-
 %        For example, if the =package= is =google.protobuf= and the
 %        message is =FileDescriptorSet=, then you would use
 %        =|'.google.protobuf.FileDescriptorSet'|= or =|'google.protobuf.FileDescriptorSet'|=.
-%        If there's no package name, use e.g.: =|'MyMessage|= or =|'.MyMessage'|=.
+%        If there's no package name, use e.g.: =|'MyMessage'|= or =|'.MyMessage'|=.
 %        You can see the packages by looking at
 %        =|protobufs:proto_meta_package(Pkg,File,_)|=
 %        and the message names and fields by
@@ -324,28 +315,23 @@ verify_protoc_gen_version(MessageType) :-
 %        =|format('~s', [WireCodes])|=.
 % @see [library(protobufs): Google's Protocol Buffers](#protobufs-serialize-to-codes)
 % @error representation_error(parse_protobufs_version(Module, Version)
-%        you need to recompile the =|.proto|= file with =|protoc|= and a
-%        newer version of =|protoc_gen_swipl|=.
-% @error representation_error if a field can't be found in the meta-data
-protobuf_serialize_to_codes(Term, MessageType0, WireCodes) :-
-    verify_protoc_gen_version(MessageType0),
-    must_be(ground, MessageType0),
-    (   proto_meta_normalize(MessageType0, MessageType)
-    ->  true
-    ;   protobuf_serialize_to_codes_error(MessageType0, MessageType)
-    ),
+%        you need to recompile the =|.proto|= file with =protoc= and a
+%        newer version of =protoc_gen_swipl=.
+% @error representation_error(unknown_message_type(...))
+%        if =MessageType= isn't known or can't be normalized.
+protobuf_serialize_to_codes(Term, MessageType, WireCodes) :-
+    must_be(ground, MessageType),
+    (   proto_meta_normalize(MessageType, MessageType2)
+    ->  protobuf_serialize_to_codes_(Term, MessageType2, WireCodes)
+    ;   representation_error(unknown_message_type(MessageType))
+    ).
+
+protobuf_serialize_to_codes_(Term, MessageType, WireCodes) :-
+    verify_protoc_gen_version(MessageType),
     term_to_segments(Term, MessageType, Segments),
     !, % TODO: remove
     protobuf_segment_message(Segments, WireCodes),
     !. % TODO: remove? - but proto_meta might have left choicepoints if loaded twice
-
-:- if(current_prolog_flag(protobufs_protoc_debug,true)).
-protobuf_serialize_to_codes_error(MessageType0, MessageType) :-
-    MessageType = MessageType0.
-:- else.
-protobuf_serialize_to_codes_error(MessageType0, _MessageType) :-
-    representation_error(protobuf_package_normalize(MessageType0)).
-:- endif.
 
 %
 % Map wire type (atom) to its encoding (an int)
@@ -1355,19 +1341,12 @@ proto_meta_enum_value_when(ContextType, EnumValue, IntValue) :-
     when((nonvar(EnumValue) ; nonvar(IntValue)),
          proto_meta_enum_value_(ContextType, EnumValue, IntValue)).
 
+:- det(proto_meta_enum_value_/3).
 proto_meta_enum_value_(ContextType, EnumValue, IntValue) :-
     (   proto_meta_enum_value(ContextType, EnumValue, IntValue)
     ->  true
-    ;   proto_meta_enum_error(ContextType, EnumValue, IntValue)
+    ;   EnumValue = enum(IntValue)
     ).
-
-:- if(current_prolog_flag(protobufs_protoc_debug,true)).
-proto_meta_enum_error(_ContextType, _EnumValue, IntValue) :-
-    IntValue = 0.
-:- else.
-proto_meta_enum_error(ContextType, EnumValue, IntValue) :-
-    representation_error(enum(ContextType, EnumValue-IntValue)).
-:- endif.
 
 :- det(segment_to_term/4).
 %! segment_to_term(+ContextType:atom, +Depth, +Segment, -FieldAndValue) is det.
@@ -1486,13 +1465,8 @@ convert_segment(Type, ContextType, Tag, Segment0, Value) :-
     ;   convert_segment_error(Type, Tag, Value)
     ).
 
-:- if(current_prolog_flag(protobufs_protoc_debug,true)).
-convert_segment_error(Type, Tag, Value) :-
-    Value = unknown(Type, Tag).
-:- else.
-convert_segment_error(Type, Tag, _Value) :-
-    representation_error(unknown(Type, Tag)).
-:- endif.
+convert_segment_error(Type, ContextType, Tag, Segment, Value) :-
+    Value = unknown(ContextType, Type, Tag, Segment).
 
 convert_segment_('TYPE_DOUBLE', _ContextType, Tag, Segment0, Value) =>
     Segment = fixed64(Tag,Int64),
@@ -1589,8 +1563,8 @@ convert_segment_('TYPE_SINT64', _ContextType, Tag, Segment0, Value) =>
     Segment = varint(Tag,Value0),
     int64_zigzag_when(Value, Value0),
     segment_convert(Segment0, Segment), !.
-convert_segment_(Type, _ContextType, Tag, _Segment0, Value) =>
-    convert_segment_error(Type, Tag, Value).
+convert_segment_(Type, ContextType, Tag, Segment0, Value) =>
+    convert_segment_error(Type, ContextType, Tag, Segment0, Value).
 
 convert_enum(ContextType, Enum, Uint) :-
     uint64_int64_when(Uint, Int),
@@ -1678,20 +1652,15 @@ field_and_type(ContextType, Tag, FieldName, FqnName, ContextType2, RepeatOptiona
         fqn_repeat_optional(FqnName, RepeatOptional),
         proto_meta_field_type(FqnName, Type)
     ->  true % Remove choicepoint, if JITI didn't do the right thing.
-    ;   field_and_type_error(FieldName, FqnName, ContextType, ContextType2, RepeatOptional, Type, Tag)
+    ;   FieldName = Tag,
+        FqnName = field(ContextType,Tag),
+        ContextType2=ContextType,
+        RepeatOptional=norepeat,
+        (   wire_type(TagName, Tag)
+        ->  Type = TagName
+        ;   Type = type(ContextType,Tag)
+        )
     ).
-
-:- if(current_prolog_flag(protobufs_protoc_debug,true)).
-field_and_type_error(FieldName, FqnName, ContextType, ContextType2, RepeatOptional, Type, Tag) :-
-    FieldName='<FieldName>',
-    FqnName='<FqnName>',
-    ContextType2=ContextType,
-    RepeatOptional=norepeat,
-    Type='<Type>'(Tag).
-:- else.
-field_and_type_error(_FieldName, _FqnName, ContextType, _ContextType2, _RepeatOptional, _Type, Tag) :-
-    representation_error(field_and_type(ContextType, Tag)).
-:- endif.
 
 %! fqn_repeat_optional(+FqnName:atom, -RepeatOptional:atom) is det.
 % Lookup up proto_meta_field_label(FqnName, _), proto_meta_field_option_packed(FqnName)
@@ -1753,13 +1722,8 @@ field_segment(MessageType, FieldName-Value, Segment) :-
     field_segment_scalar_or_repeated(Label, Packed, FieldType, Tag, FieldTypeName, Value, Segment),
     !. % TODO: remove
 
-:- if(current_prolog_flag(protobufs_protoc_debug,true)).
 field_segment_error(MessageType, FieldName, Value) :-
     Value = unknown(MessageType, FieldName).
-:- else.
-field_segment_error(MessageType, FieldName, Value) :-
-    representation_error(field_name(MessageType, FieldName-Value)).
-:- endif.
 
 :- det(field_segment_scalar_or_repeated/7).
 %! field_segment_scalar_or_repeated(+Label, +Packed, +FieldType, +Tag, +FieldTypeName, ?Value, Segment) is det.

@@ -420,6 +420,12 @@ test_protobufs :- run_tests. % ([ protobuf_message,
                              %    codes,
                              %    zigzag,
                              %    coerce
+                             %    malformed,
+                             %    varint_range,
+                             %    utf8,
+                             %    unknown_fields,
+                             %    packed_wire_format,
+                             %    protobuf_varint,
                              %  ]).
 
 test_input(Name, Path) :-
@@ -1170,12 +1176,12 @@ test(interleaved_repeated, Deps == ["a","b","c"]) :-
 
 uo_serialize(Value, Codes) :-
     T = '.google.protobuf.UninterpretedOption',
-    protobuf_serialize_to_codes(T{positive_int_value:Value}, T, Codes).
+    protobuf_serialize_to_codes(T{positive_int_value:Value}, Codes).
 
 fd_number(Number, Codes) :-
     T = '.google.protobuf.FieldDescriptorProto',
     (   nonvar(Number)
-    ->  protobuf_serialize_to_codes(T{number:Number}, T, Codes)
+    ->  protobuf_serialize_to_codes(T{number:Number}, Codes)
     ;   protobuf_parse_from_codes(Codes, T, Term),
         Number = Term.number
     ).
@@ -1242,20 +1248,20 @@ fdp(Codes, Term) :-
     protobuf_parse_from_codes(Codes,
                               '.google.protobuf.FileDescriptorProto', Term).
 
-test(varint, [blocked('awaiting change to unknown fields handling'), Name == "a"]) :-
+test(varint, [fixme('awaiting change to unknown fields handling'), Name == "a", Term == x]) :-
     fdp([152,6,5, 10,1,0'a], Term),
     Name = Term.name.
-test(fixed_and_length_delimited, [blocked('awaiting change to unknown fields handling'), Name == "a"]) :-
+test(fixed_and_length_delimited, [fixme('awaiting change to unknown fields handling'), Name == "a", Term == x]) :-
     fdp([10,1,0'a, 153,6,1,2,3,4,5,6,7,8, 157,6,1,2,3,4, 154,6,2,0'h,0'i],
         Term),
     Name = Term.name.
-test(nested, [blocked('awaiting change to unknown fields handling'), Name == "M"]) :-
+test(nested, [fixme('awaiting change to unknown fields handling'), Name == "M", Term == x]) :-
     fdp([34,6, 10,1,0'M, 152,6,5], Term),
     [Message] = Term.message_type,
     Name = Message.name.
-test(field_number_zero, [blocked('awaiting change to unknown fields handling'), error(representation_error(_))]) :-
+test(field_number_zero, error(representation_error(field_and_type('.google.protobuf.FileDescriptorProto',0)))) :-
     fdp([0,0], _).
-test(unknown_message_type, [blocked('awaiting change to unknown fields handling'), error(representation_error(_))]) :-
+test(unknown_message_type, error(representation_error(unknown_message_type('.no.such.Message')))) :-
     protobuf_parse_from_codes([8,1], '.no.such.Message', _).
 
 :- end_tests(unknown_fields).
